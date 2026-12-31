@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سعر الذهب اليوم في مصر | حاسبة الذهب والفضة</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#FFF8E7;padding-bottom:70px}
+.header{position:relative;color:#fff;padding:0;text-align:center;border-radius:0 0 28px 28px;overflow:hidden;background:#111}
+.header img.bg{width:100%;height:180px;object-fit:cover;display:block;opacity:.9}
+.header .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.75));display:flex;flex-direction:column;justify-content:center;align-items:center;padding:15px}
+.header h1{margin:2px 0;color:#FFD700;font-size:24px;text-shadow:0 2px 6px #000}
+.header p{margin:5px 0;color:#fff;font-size:13px}
+.header span{background:#1E3A1E;color:#7CFC00;padding:3px 12px;border-radius:20px;font-size:12px}
+.container{max-width:480px;margin:-18px auto 0;padding:14px;position:relative}
+.big-card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,.10);border:1px solid #FFE9A8;text-align:center;cursor:pointer;overflow:hidden}
+.big-card .neck{width:100%;height:130px;object-fit:cover;border-radius:14px;margin:10px 0}
+.big-card h2{font-size:48px;margin:4px 0;direction:ltr}
+.big-card h2 span{font-size:18px;color:#888}
+.up{color:#0A8A2A}.down{color:#D32F2F}
+.badge{padding:6px 10px;border-radius:20px;font-weight:bold;font-size:13px}
+.badge.down{background:#FFE5E5;color:#D32F2F}
+.badge.up{background:#E5F7E5;color:#0A8A2A}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.card{background:#fff;border:1px solid #F0D97A;border-radius:16px;padding:12px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.card img{width:52px;height:52px;object-fit:cover;border-radius:12px;flex-shrink:0}
+.card small{color:#888;font-size:12px;display:block}
+.card b{font-size:19px;display:block;direction:ltr}
+.silver{background:#F8F8F8!important;border-color:#D0D0D0!important}
+.calc{background:#fff;border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 4px 12px rgba(0,0,0,.07)}
+.calc h3{margin:0;text-align:center}
+.calc p{margin:4px 0 12px;text-align:center;color:#888;font-size:13px}
+.row{display:flex;gap:10px}
+.row div{flex:1}
+label{font-size:13px;font-weight:bold}
+input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:12px;font-size:16px;background:#FFFEF5}
+button.main{width:100%;background:#FFD700;border:none;padding:14px;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer}
+.result{background:#111;color:#FFD700;padding:14px;border-radius:12px;text-align:center;margin-top:10px;display:none;line-height:1.8}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px 0;font-size:12px;text-align:center}
+.nav b{color:#B8860B}
+.footer{text-align:center;font-size:12px;color:#999;margin:15px}
+</style>
+</head>
+<body>
+
+<div class="header">
+<img class="bg" src="https://febanks.com/wp-content/uploads/2023/06/731-22.jpg" alt="سبايك ذهب مع علم مصر">
+<div class="overlay">
+<h1>سعر الذهب اليوم - مصر</h1>
+<p>📅 الأربعاء 21 مايو 2025 &nbsp; | &nbsp; 📍 القاهرة</p>
+<span>● تحديث فوري</span>
+</div>
+</div>
+
+<div class="container">
+
+<div class="big-card" onclick="location.href='details.html?karat=21'">
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#888"><span>👑 عيار 21 - الأكثر تداولاً</span><span>دوس للتفاصيل ›</span></div>
+<img class="neck" src="https://goldbydoros.co.uk/wp-content/uploads/2026/03/120193.png" alt="كوليه ذهب" onerror="this.style.display='none'">
+<div style="color:#888;font-size:13px">سعر جرام الذهب</div>
+<h2>5,570 <span>ج.م</span></h2>
+<div style="color:#B8860B;font-weight:bold">عيار 21</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font-size:12px;color:#888">▼ تغير اليوم | آخر تحديث: 10:30 صباحاً</span><span class="badge down">▼ 25 ج.م (-0.45%)</span></div>
+<div style="direction:ltr"><canvas id="mainChart" width="360" height="90" style="width:100%"></canvas></div>
+</div>
+
+<div class="grid">
+<div class="card" onclick="location.href='details.html?karat=24'"><img src="https://dev-beta.quizur.com/storage/v1/object/public//imagens//20361964/aa669408-f1ae-4ac6-a7c8-bfa9c1e47286.png" alt="ميدالية"><div><small>عيار 24</small><b>6,366 ج.م</b><span class="down">▼ 30</span></div></div>
+<div class="card" onclick="location.href='details.html?karat=18'"><img src="https://i5.walmartimages.com/seo/Glass-Diamond-Paperweight-Verdsylv-1-Piece-50Mm-Clear-Colored-Glass-Diamond-Decorative-Crystal-Paperweight-Wedding-Party-Centerpiece-Table-Decor-Crys_e4d916ca-03f0-41a2-a301-a6c9f9609f34.2400f800126cfb3238688f3cb95c085a.jpeg?odnHeight=573&odnWidth=573&odnBg=FFFFFF" alt="ماسة ذهبية"><div><small>عيار 18</small><b>4,775 ج.م</b><span class="down">▼ 20</span></div></div>
+<div class="card" onclick="location.href='details.html?karat=14'"><img src="https://inyri-product.s3.ap-southeast-2.amazonaws.com/product-images/new/57ea5427b4e441a0a80ecdeac7474c8c" alt="خاتم"><div><small>عيار 14</small><b>3,713 ج.م</b><span class="down">▼ 15</span></div></div>
+<div class="card" onclick="location.href='details.html?karat=gneh'"><img src="https://durhampreciousmetals.b-cdn.net/wp-content/uploads/2023/02/gold-coins.png" alt="عملة ذهب"><div><small>الجنيه الذهب</small><b>44,560 ج.م</b><span class="down">▼ 200</span></div></div>
+<div class="card silver" onclick="location.href='details.html?karat=silver999'"><img src="https://durhampreciousmetals.b-cdn.net/wp-content/uploads/2023/02/gold-coins.png" alt="فضة"><div><small>فضة 999 - جرام</small><b>102 ج.م</b><span class="up">▲ 2</span></div></div>
+<div class="card silver" onclick="location.href='details.html?karat=silver925'"><img src="https://durhampreciousmetals.b-cdn.net/wp-content/uploads/2023/02/gold-coins.png" alt="فضة"><div><small>فضة 925 - جرام</small><b>96 ج.م</b><span class="up">▲ 1.5</span></div></div>
+</div>
+
+<div class="calc">
+<h3>🧮 حاسبة الذهب</h3>
+<p>احسب قيمة الذهب بالجرام</p>
+<div class="row">
+<div><label>اختر العيار</label>
+<select id="karat">
+<option value="5570">عيار 21 💍</option>
+<option value="6366">عيار 24</option>
+<option value="4774">عيار 18</option>
+<option value="3713">عيار 14</option>
+<option value="102">فضة 999</option>
+<option value="96">فضة 925</option>
+</select></div>
+<div><label>الوزن (جرام)</label><input type="number" id="grams" value="10"></div>
+</div>
+<label>المصنعية للجرام (لو مشغولات)</label>
+<input type="number" id="masn3ia" value="180">
+<button class="main" onclick="calc()">🧮 احسب دلوقتي</button>
+<div class="result" id="res"></div>
+<p style="font-size:12px">* سبيكة / جنيه: 60 - 100 | مشغولات: 180 - 250 | فضة: 30 - 60</p>
+</div>
+
+</div>
+
+<div class="footer">الأسعار استرشادية من بورصة الذهب ومحلات الصاغة وقد تختلف من محل لآخر<br>موقع سعر اليوم - مصر</div>
+
+<div class="nav">
+<div><b>🏠<br>الرئيسية</b></div>
+<div>📊<br>الأسعار</div>
+<div>⭐<br>المفضلة</div>
+<div>⚙️<br>الإعدادات</div>
+</div>
+
+<script>
+function fmt(n){return Number(n).toLocaleString('en-US')}
+function calc(){
+let p=document.getElementById('karat').value,g=document.getElementById('grams').value||0,m=document.getElementById('masn3ia').value||0;
+let tg=p*g,tm=m*g;
+document.getElementById('res').style.display='block';
+document.getElementById('res').innerHTML='سعر الذهب: '+fmt(tg)+' جنيه<br>المصنعية: '+fmt(tm)+' جنيه<br><b>الإجمالي: '+fmt(tg+tm)+' جنيه 💰</b>';
+}
+(function(){
+let prices=[5595,5585,5590,5575,5580,5565,5570],times=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","اليوم","اليوم"];
+let c=document.getElementById('mainChart');let ctx=c.getContext('2d');
+let W=360,H=90,left=32,right=350,top=8,bottom=68;
+let min=Math.min(...prices),max=Math.max(...prices);
+ctx.font='10px Segoe UI';ctx.fillStyle='#888';
+for(let i=0;i<=2;i++){let v=max-(max-min)*(i/2);let y=top+(bottom-top)*(i/2);ctx.strokeStyle='#eee';ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.textAlign='left';ctx.fillText(fmt(Math.round(v)),2,y+3);}
+ctx.textAlign='center';times.forEach((t,i)=>{let x=left+(right-left)*(i/(times.length-1));ctx.fillText(t,x,84);});
+function X(i){return left+(right-left)*(i/(prices.length-1));}
+function Y(p){return bottom-((p-min)/(max-min))*(bottom-top);}
+ctx.beginPath();ctx.strokeStyle='#D32F2F';ctx.lineWidth=2.5;ctx.lineJoin='round';
+prices.forEach((p,i)=>{if(i==0)ctx.moveTo(X(i),Y(p));else ctx.lineTo(X(i),Y(p));});
+ctx.stroke();
+let lx=X(prices.length-1),ly=Y(prices[prices.length-1]);
+ctx.fillStyle='#D32F2F';ctx.beginPath();ctx.arc(lx,ly,3,0,Math.PI*2);ctx.fill();
+ctx.beginPath();ctx.moveTo(lx,ly+10);ctx.lineTo(lx-5,ly+3);ctx.lineTo(lx+5,ly+3);ctx.closePath();ctx.fill();
+})();
+</script>
+</body>
+</html>
