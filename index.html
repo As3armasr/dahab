@@ -136,7 +136,7 @@ ctx.fillStyle='#D32F2F';ctx.beginPath();ctx.arc(lx,ly,3,0,Math.PI*2);ctx.fill();
 ctx.beginPath();ctx.moveTo(lx,ly+10);ctx.lineTo(lx-5,ly+3);ctx.lineTo(lx+5,ly+3);ctx.closePath();ctx.fill();
 })();
 
-// ===== تحديث أوتوماتيك فقط =====
+// ===== تحديث أوتوماتيك فقط - بمصادر بديلة =====
 const PREMIUM = 1.02;
 function setUpdateTime(){
   let now = new Date();
@@ -145,16 +145,34 @@ function setUpdateTime(){
   let h12 = h % 12 || 12;
   document.getElementById('updateTime').innerText = h12 + ':' + m + ' ' + ampm;
 }
+async function getJSON(url){
+  let r = await fetch(url);
+  if(!r.ok) throw new Error('fail');
+  return await r.json();
+}
 async function updateLive(){
   try{
-    let r1 = await fetch('https://data-asg.goldprice.org/dbXRates/USD');
-    let j1 = await r1.json();
-    let ozGold = j1.items[0].xauPrice;
-    let ozSilver = j1.items[0].xagPrice;
-    let r2 = await fetch('https://open.er-api.com/v6/latest/USD');
-    let j2 = await r2.json();
-    let usdEgp = j2.rates.EGP;
-    if(!ozGold || !usdEgp) return;
+    let ozGold = 0, ozSilver = 0, usdEgp = 0;
+    // 1) ذهب - جرب مصدر 1، لو فشل جرب مصدر 2
+    try{
+      let j1 = await getJSON('https://data-asg.goldprice.org/dbXRates/USD');
+      ozGold = j1.items[0].xauPrice; ozSilver = j1.items[0].xagPrice;
+    }catch(e){
+      let g = await getJSON('https://api.gold-api.com/price/XAU');
+      ozGold = g.price;
+      let s = await getJSON('https://api.gold-api.com/price/XAG');
+      ozSilver = s.price;
+    }
+    // 2) دولار - جرب مصدر 1، لو فشل جرب مصدر 2
+    try{
+      let j2 = await getJSON('https://open.er-api.com/v6/latest/USD');
+      usdEgp = j2.rates.EGP;
+    }catch(e){
+      let j3 = await getJSON('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json');
+      usdEgp = j3.usd.egp;
+    }
+    if(!ozGold || !usdEgp) throw new Error('no price');
+
     let gram24 = (ozGold / 31.1035) * usdEgp * PREMIUM;
     let p24 = Math.round(gram24);
     let p21 = Math.round(gram24 * 21 / 24);
@@ -164,6 +182,7 @@ async function updateLive(){
     let gramSilver = (ozSilver / 31.1035) * usdEgp * PREMIUM;
     let pS999 = Math.round(gramSilver);
     let pS925 = Math.round(gramSilver * 0.925);
+
     document.getElementById('price21').innerText = fmt(p21);
     document.getElementById('price24').innerText = fmt(p24) + ' ج.م';
     document.getElementById('price18').innerText = fmt(p18) + ' ج.م';
@@ -178,10 +197,17 @@ async function updateLive(){
     document.querySelector('#karat option[data-k="s999"]').value = pS999;
     document.querySelector('#karat option[data-k="s925"]').value = pS925;
     setUpdateTime();
-  }catch(e){ console.log('مش قادر أجيب السعر دلوقتي', e); }
+  }catch(e){
+    document.getElementById('updateTime').innerText = 'مش قادر أجيب السعر - افتح النت ودوس تحديث';
+    console.log(e);
+  }
 }
 updateLive();
-setInterval(updateLive, 5*60*1000);
-</script>
+setInterval(updateLive, 5*60*1000); 
+</scrip>
 </body>
 </html>
+
+
+
+  
