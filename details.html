@@ -39,7 +39,7 @@ canvas{width:100%;display:block}
 
 <div class="top">
 <h1 id="coinName">عيار 21 - Gold 21K</h1>
-<h2><span id="price">5,570</span> <span>ج.م</span></h2>
+<h2><span id="price">...</span> <span>ج.م</span></h2>
 <div id="change" class="up">▲ +2.47% (+134 ج.م)</div>
 <div class="chart-wrap">
 <canvas id="chart" width="380" height="230"></canvas>
@@ -55,12 +55,11 @@ canvas{width:100%;display:block}
 </div>
 
 <div class="info">
-<div><small id="highLabel">أعلى سعر 24س</small><b id="high">5,612 ج.م</b></div>
-<div><small id="lowLabel">أدنى سعر 24س</small><b id="low">5,498 ج.م</b></div>
-<div><small id="openLabel">سعر الفتح</small><b id="open">5,436 ج.م</b></div>
+<div><small id="highLabel">أعلى سعر 24س</small><b id="high">...</b></div>
+<div><small id="lowLabel">أدنى سعر 24س</small><b id="low">...</b></div>
+<div><small id="openLabel">سعر الفتح</small><b id="open">...</b></div>
 </div>
 
-<!-- مشاركة بدل الشراء والبيع - زي ما هي -->
 <div class="share">
 <p style="text-align:center;color:#666;font-size:14px">عجبك السعر؟ شيره لصحابك 👇</p>
 <div style="display:flex;gap:10px">
@@ -69,7 +68,6 @@ canvas{width:100%;display:block}
 </div>
 </div>
 
-<!-- نسخ الرابط مكان الرصيد - زي ما هي -->
 <div class="copybox">
 <p style="margin:0 0 10px;font-weight:bold;font-size:14px">🔗 شارك سعر اليوم مع صحابك</p>
 <div style="display:flex;gap:8px">
@@ -80,12 +78,12 @@ canvas{width:100%;display:block}
 </div>
 
 <script>
-// ===== جدول بيانات كل الكروت - كل فترة ليها حسبة لوحدها =====
+// ===== جدول شكل الفترات بس - الأسعار نفسها بتتحسب من السعر اللايف =====
 function P(prices, times, high, low, open, pct, diff){
   return {prices:prices, times:times, high:high, low:low, open:open, pct:pct, diff:diff};
 }
 let data = {
-  "21": {name:"عيار 21 - Gold 21K", price:5570,
+  "21": {name:"عيار 21 - Gold 21K", price:5570, liveKey:'p21',
     periods:{
       "1H": P([5535,5550,5540,5560,5570],["12:00","12:15","12:30","12:45","13:00"],5570,5535,5535,"+0.63%",35),
       "4H": P([5500,5520,5490,5540,5570],["09:00","10:00","11:00","12:00","13:00"],5570,5490,5500,"+1.27%",70),
@@ -94,7 +92,7 @@ let data = {
       "1M": P([5100,5250,5200,5400,5350,5570,5700],["1","7","14","21","28","30","31"],5700,5100,5100,"+11.76%",600),
       "1Y": P([4200,4500,4800,4700,5100,5400,5570],["يناير","مارس","مايو","يوليو","سبتمبر","نوفمبر","ديسمبر"],5700,4200,4200,"+32.62%",1370)
     }},
-  "24": {name:"عيار 24 - Gold 24K", price:6366,
+  "24": {name:"عيار 24 - Gold 24K", price:6366, liveKey:'p24',
     periods:{
       "1H": P([6320,6340,6330,6355,6366],["12:00","12:15","12:30","12:45","13:00"],6366,6320,6320,"+0.73%",46),
       "4H": P([6280,6300,6270,6330,6366],["09:00","10:00","11:00","12:00","13:00"],6366,6270,6280,"+1.37%",86),
@@ -103,7 +101,7 @@ let data = {
       "1M": P([5900,6000,6100,6200,6300,6366,6450],["1","7","14","21","28","30","31"],6450,5900,5900,"+9.32%",550),
       "1Y": P([4800,5100,5400,5300,5800,6100,6366],["يناير","مارس","مايو","يوليو","سبتمبر","نوفمبر","ديسمبر"],6450,4800,4800,"+32.62%",1566)
     }},
-  "18": {name:"عيار 18 - Gold 18K", price:4774,
+  "18": {name:"عيار 18 - Gold 18K", price:4774, liveKey:'p18',
     periods:{
       "1H": P([4740,4755,4745,4765,4774],["12:00","12:15","12:30","12:45","13:00"],4774,4740,4740,"+0.72%",34),
       "4H": P([4700,4720,4690,4740,4774],["09:00","10:00","11:00","12:00","13:00"],4774,4690,4700,"+1.57%",74),
@@ -112,7 +110,7 @@ let data = {
       "1M": P([4400,4500,4550,4650,4700,4774,4850],["1","7","14","21","28","30","31"],4850,4400,4400,"+10.23%",450),
       "1Y": P([3600,3900,4100,4000,4400,4600,4774],["يناير","مارس","مايو","يوليو","سبتمبر","نوفمبر","ديسمبر"],4850,3600,3600,"+32.61%",1174)
     }},
-  "14": {name:"عيار 14 - Gold 14K", price:3713,
+  "14": {name:"عيار 14 - Gold 14K", price:3713, liveKey:'p14',
     periods:{
       "1H": P([3685,3700,3690,3705,3713],["12:00","12:15","12:30","12:45","13:00"],3713,3685,3685,"+0.76%",28),
       "4H": P([3650,3670,3640,3690,3713],["09:00","10:00","11:00","12:00","13:00"],3713,3640,3650,"+1.73%",63),
@@ -121,7 +119,7 @@ let data = {
       "1M": P([3400,3450,3500,3600,3650,3713,3780],["1","7","14","21","28","30","31"],3780,3400,3400,"+11.18%",380),
       "1Y": P([2800,3000,3200,3100,3400,3600,3713],["يناير","مارس","مايو","يوليو","سبتمبر","نوفمبر","ديسمبر"],3780,2800,2800,"+32.61%",913)
     }},
-  "gneh": {name:"الجنيه الذهب - 8 جرام", price:44560,
+  "gneh": {name:"الجنيه الذهب - 8 جرام", price:44560, liveKey:'pGneh',
     periods:{
       "1H": P([44280,44400,44320,44480,44560],["12:00","12:15","12:30","12:45","13:00"],44560,44280,44280,"+0.63%",280),
       "4H": P([44000,44160,43920,44320,44560],["09:00","10:00","11:00","12:00","13:00"],44560,43920,44000,"+1.27%",560),
@@ -130,7 +128,7 @@ let data = {
       "1M": P([40800,42000,41600,43200,42800,44560,45600],["1","7","14","21","28","30","31"],45600,40800,40800,"+11.76%",4800),
       "1Y": P([33600,36000,38400,37600,40800,43200,44560],["يناير","مارس","مايو","يوليو","سبتمبر","نوفمبر","ديسمبر"],45600,33600,33600,"+32.62%",10960)
     }},
-  "silver999": {name:"فضة 999 - Silver", price:102,
+  "silver999": {name:"فضة 999 - Silver", price:102, liveKey:'pS999',
     periods:{
       "1H": P([101,101.5,101,101.8,102],["12:00","12:15","12:30","12:45","13:00"],102,101,101,"+1.0%",1),
       "4H": P([100,100.5,99.8,101.2,102],["09:00","10:00","11:00","12:00","13:00"],102,99.8,100,"+2.0%",2),
@@ -139,7 +137,7 @@ let data = {
       "1M": P([90,92,95,97,99,102,105],["1","7","14","21","28","30","31"],105,90,90,"+16.67%",15),
       "1Y": P([70,78,85,82,92,98,102],["يناير","مارس","مايو","يوليو","سبتمبر","نوفمبر","ديسمبر"],105,70,70,"+45.71%",32)
     }},
-  "silver925": {name:"فضة 925 - Silver", price:96,
+  "silver925": {name:"فضة 925 - Silver", price:96, liveKey:'pS925',
     periods:{
       "1H": P([95,95.5,95,95.8,96],["12:00","12:15","12:30","12:45","13:00"],96,95,95,"+1.05%",1),
       "4H": P([94,94.5,93.8,95.2,96],["09:00","10:00","11:00","12:00","13:00"],96,93.8,94,"+2.13%",2),
@@ -154,86 +152,103 @@ let params = new URLSearchParams(window.location.search);
 let key = params.get('karat') || '21';
 let d = data[key] || data['21'];
 let currentPeriod = '1D';
+let livePrice = d.price;
 
-function fmt(n){
-  return Number(n).toLocaleString('en-US');
+function fmt(n){ return Number(n).toLocaleString('en-US'); }
+function getLivePrice(){
+  try{
+    let saved = JSON.parse(localStorage.getItem('liveGold')||'null');
+    if(saved && saved[d.liveKey]) return saved[d.liveKey];
+  }catch(e){}
+  return d.price;
+}
+function scaledPeriod(per){
+  // ظبط كل أسعار الفترة على السعر اللايف، عشان آخر نقطة = السعر الحالي بالظبط
+  let base = d.price;
+  let factor = livePrice / base;
+  let prices = per.prices.map(function(p){ return Math.round(p * factor); });
+  // لو آخر سعر مش مطابق 100% بسبب التقريب، ظبطه
+  prices[prices.length-1] = livePrice;
+  let high = Math.round(per.high * factor);
+  let low = Math.round(per.low * factor);
+  let open = Math.round(per.open * factor);
+  if(high < livePrice) high = livePrice;
+  if(low > livePrice) low = livePrice;
+  let diff = livePrice - open;
+  let pct = (diff/open*100).toFixed(2);
+  return {prices:prices, times:per.times, high:high, low:low, open:open, pct:(diff>=0?'+':'')+pct+'%', diff:diff};
 }
 
 document.getElementById('headName').innerText = d.name;
 document.getElementById('coinName').innerText = d.name;
-document.getElementById('price').innerText = fmt(d.price);
 document.getElementById('pageTitle').innerText = d.name + ' | سعر اليوم';
 document.getElementById('linkInput').value = window.location.href;
 
 function draw(){
-  let per = d.periods[currentPeriod];
+  let per = scaledPeriod(d.periods[currentPeriod]);
   let prices = per.prices;
   let times = per.times;
-  // تحديث الحسابات مع الفترة
   let up = prices[prices.length-1] >= prices[0];
   let ch = document.getElementById('change');
   ch.className = up ? 'up' : 'down';
   ch.innerText = (up ? '▲ ' : '▼ ') + per.pct + ' (' + (up ? '+' : '') + fmt(per.diff) + ' ج.م)';
+  document.getElementById('price').innerText = fmt(livePrice);
   document.getElementById('high').innerText = fmt(per.high) + ' ج.م';
   document.getElementById('low').innerText = fmt(per.low) + ' ج.م';
   document.getElementById('open').innerText = fmt(per.open) + ' ج.م';
-  // تسمية أعلى/أدنى حسب الفترة
   let label = currentPeriod=='1D' ? '24س' : currentPeriod=='1H' ? '1 ساعة' : currentPeriod=='4H' ? '4 ساعات' : currentPeriod=='1W' ? 'أسبوع' : currentPeriod=='1M' ? 'شهر' : 'سنة';
   document.getElementById('highLabel').innerText = 'أعلى سعر ' + label;
   document.getElementById('lowLabel').innerText = 'أدنى سعر ' + label;
 
-  // رسم الشارت - من الشمال لليمين
+  // رسم الشارت - من اليمين (قديم) للشمال (جديد) عشان آخر سعر يبقى شمال
   let c=document.getElementById('chart'); let ctx=c.getContext('2d');
   let W=380, H=230;
   ctx.clearRect(0,0,W,H);
-  let left=10, right=330, top=15, bottom=200;
+  // عمود الأسعار على الشمال
+  let left=52, right=370, top=15, bottom=200;
   let chartW = right-left, chartH = bottom-top;
-  let min=Math.min(...prices), max=Math.max(...prices);
+  let min=Math.min.apply(null,prices), max=Math.max.apply(null,prices);
   if(min==max){ min=min-1; max=max+1; }
   let pad = (max-min)*0.1; min-=pad; max+=pad;
 
-  // خطوط أفقية + عمود الأسعار على اليمين
+  // خطوط أفقية + عمود الأسعار على الشمال
   ctx.font='11px Segoe UI'; ctx.fillStyle='#888'; ctx.strokeStyle='#eee'; ctx.lineWidth=1;
   for(let i=0;i<=4;i++){
     let v = max - (max-min)*(i/4);
     let y = top + chartH*(i/4);
     ctx.beginPath(); ctx.moveTo(left,y); ctx.lineTo(right,y); ctx.stroke();
-    ctx.textAlign='left'; ctx.fillText(fmt(Math.round(v)), right+6, y+4);
+    ctx.textAlign='left'; ctx.fillText(fmt(Math.round(v)), 2, y+4);
   }
-  // الوقت تحت
+  // الوقت تحت - معكوس عشان يمشي مع الخط: قديم يمين، جديد شمال
   ctx.fillStyle='#888'; ctx.textAlign='center';
-  times.forEach((t,i)=>{
-    let x = left + chartW*(i/(times.length-1));
+  times.forEach(function(t,i){
+    let x = right - chartW*(i/(times.length-1));
     ctx.fillText(t, x, 220);
   });
-  // الخط - من الشمال (قديم) لليمين (جديد)
-  function X(i){ return left + chartW*(i/(prices.length-1)); }
+  // الخط - من اليمين (قديم) للشمال (جديد)
+  function X(i){ return right - chartW*(i/(prices.length-1)); }
   function Y(p){ return bottom - ((p-min)/(max-min))*chartH; }
   ctx.beginPath(); ctx.strokeStyle = up ? '#0A8A2A' : '#D32F2F'; ctx.lineWidth=2.5; ctx.lineJoin='round'; ctx.lineCap='round';
-  prices.forEach((p,i)=>{ if(i==0) ctx.moveTo(X(i),Y(p)); else ctx.lineTo(X(i),Y(p)); });
+  prices.forEach(function(p,i){ if(i==0) ctx.moveTo(X(i),Y(p)); else ctx.lineTo(X(i),Y(p)); });
   ctx.stroke();
-  // نقطة النهاية + سهم واحد في الآخر على اليمين
+  // نقطة النهاية شمال + سهم بيشاور شمال
   let lastX = X(prices.length-1), lastY = Y(prices[prices.length-1]);
   ctx.fillStyle = up ? '#0A8A2A' : '#D32F2F';
   ctx.beginPath(); ctx.arc(lastX,lastY,4,0,Math.PI*2); ctx.fill();
-  // السهم
   ctx.beginPath();
-  if(up){ ctx.moveTo(lastX,lastY-12); ctx.lineTo(lastX-6,lastY-3); ctx.lineTo(lastX+6,lastY-3); }
-  else { ctx.moveTo(lastX,lastY+12); ctx.lineTo(lastX-6,lastY+3); ctx.lineTo(lastX+6,lastY+3); }
+  ctx.moveTo(lastX-12, lastY); ctx.lineTo(lastX-3, lastY-6); ctx.lineTo(lastX-3, lastY+6);
   ctx.closePath(); ctx.fill();
 }
-draw();
-
 function setTime(t,btn){
   currentPeriod=t;
-  document.querySelectorAll('.times button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.times button').forEach(function(b){b.classList.remove('active');});
   btn.classList.add('active');
   draw();
 }
 
 function shareWhats(){
-  let per = d.periods[currentPeriod];
-  let text = d.name + " النهاردة في مصر: " + fmt(d.price) + " جنيه 💰\n" + per.pct + "\nاحسب ذهبك من هنا:\n" + window.location.href;
+  let per = scaledPeriod(d.periods[currentPeriod]);
+  let text = d.name + " النهاردة في مصر: " + fmt(livePrice) + " جنيه 💰\n" + per.pct + "\nاحسب ذهبك من هنا:\n" + window.location.href;
   window.open("https://wa.me/?text="+encodeURIComponent(text),'_blank');
 }
 function shareFB(){
@@ -242,8 +257,30 @@ function shareFB(){
 function copyLink(){
   navigator.clipboard.writeText(document.getElementById('linkInput').value);
   document.getElementById('copiedMsg').style.display='block';
-  setTimeout(()=>document.getElementById('copiedMsg').style.display='none',2000);
+  setTimeout(function(){document.getElementById('copiedMsg').style.display='none';},2000);
 }
+
+// ===== جلب السعر اللايف بنفس طريقة index.html عشان مايحصلش فرق =====
+async function refreshLive(){
+  livePrice = getLivePrice();
+  document.getElementById('price').innerText = fmt(livePrice);
+  draw();
+  // لو مفيش سعر محفوظ من index.html، جيبه من API بنفس الحسبة
+  try{
+    let saved = JSON.parse(localStorage.getItem('liveGold')||'null');
+    if(saved && Date.now() - saved.updatedAt < 10*60*1000) return;
+    let r1 = await fetch('https://data-asg.goldprice.org/dbXRates/USD');
+    let j1 = await r1.json();
+    let oz = j1.items[0].xauPrice; let ozS = j1.items[0].xagPrice;
+    let r2 = await fetch('https://open.er-api.com/v6/latest/USD');
+    let j2 = await r2.json();
+    let usd = j2.rates.EGP;
+    let g24 = (oz/31.1035)*usd*1.02;
+    let map = {p24:Math.round(g24), p21:Math.round(g24*21/24), p18:Math.round(g24*18/24), p14:Math.round(g24*14/24), pGneh:Math.round(g24*21/24)*8, pS999:Math.round((ozS/31.1035)*usd*1.02), pS925:Math.round((ozS/31.1035)*usd*1.02*0.925)};
+    if(map[d.liveKey]){ livePrice = map[d.liveKey]; document.getElementById('price').innerText = fmt(livePrice); draw(); }
+  }catch(e){}
+}
+refreshLive();
 </script>
 </body>
 </html>
